@@ -1,0 +1,17 @@
+{
+  "name": "presupuestos-control-comuna4",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicación Android de Presupuestos y Control de la Comuna 4",
+  "scripts": {
+    "build:web": "node scripts/build-web.js",
+    "cap:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}

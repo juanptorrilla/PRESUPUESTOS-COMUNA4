@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123d32"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Presupuestos C4">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg">
 <title>Presupuestos y Control Comuna 4</title>
 <style>
 :root{--bg:#f3f5f8;--card:#fff;--ink:#182230;--muted:#64748b;--line:#e2e8f0;--green:#147d53;--green2:#e8f5ee;--blue:#2457a7;--red:#b42318;--amber:#9a6700}
@@ -35,11 +37,11 @@ table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;
 .pick-table input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}.pick-table input[type=number]{width:105px;padding:7px}.pick-table tr.selected{background:#f0faf4}.subtle-note{font-size:12px;color:var(--muted);margin:8px 0}.qty-total{font-weight:800;color:var(--green)}
 small{color:var(--muted)}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.wrap{padding:12px}.metric{font-size:21px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.wrap{padding:12px}.metric{font-size:21px}header{padding:calc(12px + env(safe-area-inset-top)) 12px 12px}header h1{font-size:18px}.wrap{padding-bottom:calc(18px + env(safe-area-inset-bottom))}nav{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 1px 10px;scrollbar-width:thin}nav button{white-space:nowrap;flex:0 0 auto;min-height:44px}.btn,nav button{touch-action:manipulation}input,select,textarea{font-size:16px;min-height:44px}.card{padding:13px}.tablewrap{-webkit-overflow-scrolling:touch}header .row{gap:6px}header .pill{display:none}#installApp{min-height:42px}}
 @media print{header,nav,.no-print{display:none!important}body{background:white}.wrap{max-width:none;padding:0}.panel{display:none!important}.panel.active{display:block!important}.card{box-shadow:none}}
 </style></head>
 <body>
-<header><div><h1>Presupuestos y Control · Comuna 4</h1><p>Aplicación independiente · Primera versión de trabajo</p></div><div class="row"><span class="pill" style="background:#d6f3e4;color:#155c3e">159 códigos cargados</span><button class="btn danger" onclick="clearTestData()" style="background:white">Borrar datos de prueba</button></div></header>
+<header><div><h1>Presupuestos y Control · Comuna 4</h1><p>Aplicación independiente · Primera versión de trabajo</p></div><div class="row"><span class="pill" style="background:#d6f3e4;color:#155c3e">159 códigos cargados</span><button class="btn" id="installApp" type="button" style="background:white;color:#123d32">Instalar app</button><button class="btn danger" onclick="clearTestData()" style="background:white">Borrar datos de prueba</button></div></header>
 <div class="wrap">
 <nav>
 <button class="active" data-tab="inicio">Resumen</button><button data-tab="presupuesto">Nuevo presupuesto</button><button data-tab="ejecucion">Registrar ejecución</button><button data-tab="anual">Control anual</button><button data-tab="mensual">Seguimiento mensual</button><button data-tab="catalogo">Catálogo</button><button data-tab="historial">Historial</button>
@@ -216,4 +218,5 @@ $("execSearch").addEventListener("input",renderExecSearch);$("execRubro").addEve
 $("catSearch").addEventListener("input",renderCatalog);$("catRubro").addEventListener("change",renderCatalog);
 $("yearTop").addEventListener("change",renderDashboard);$("yearAnnual").addEventListener("change",renderAnnual);$("monthPick").addEventListener("change",renderMonthly);$("monthYear").addEventListener("change",renderMonthly);
 yearOptions();$("monthYear").innerHTML=$("yearTop").innerHTML;$("monthYear").value=String(new Date().getFullYear());$("monthPick").value=String(new Date().getMonth()+1);$("budDate").value=today();$("execDate").value=today();$("moveDate").value=today();fillBudgetPartidas("A");fillTargetPartidas();fillPartidas("execPartida","A");fillPartidas("movePartida","A");renderDashboard();renderSearchBudget();renderLines();renderTargetChoices();renderExecSearch();updateExecMode();renderAnnual();
+let deferredInstallPrompt=null;const installButton=$("installApp");window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;installButton.textContent="Instalar app"});installButton.addEventListener("click",async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;return}const ua=navigator.userAgent||"",isIOS=/iphone|ipad|ipod/i.test(ua);alert(isIOS?"Para instalarla: tocá Compartir en Safari y elegí “Agregar a pantalla de inicio”.":"Para instalarla: abrí el menú de Chrome (⋮) y elegí “Instalar aplicación” o “Agregar a pantalla principal”.")});window.addEventListener("appinstalled",()=>{installButton.textContent="Aplicación instalada";installButton.disabled=true});if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js",{scope:"./"}).catch(err=>console.warn("No se pudo activar el modo sin conexión:",err)))}
 </script></body></html>

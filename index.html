@@ -136,6 +136,12 @@ if(!localStorage.getItem(CLEAN_START_FLAG)){["c4_budgets","c4_executions","c4_mo
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem("c4_"+k))??d}catch(e){return d}};
 const save=(k,v)=>localStorage.setItem("c4_"+k,JSON.stringify(v));
 let catalog=load("catalog",INITIAL_CATALOG);
+// Migración puntual de partidas: actualiza la clasificación del catálogo guardado
+// sin reemplazar precios, unidades ni otros datos editados por el usuario.
+let catalogMigrationChanged=false;
+const correctedPartidas={"AR-MNE1":"Mantenimiento","AR-CCP2":"Aperturas","AR-ASP1":"Aperturas"};
+catalog.forEach(item=>{const partida=correctedPartidas[item.codigo];if(partida&&item.partida!==partida){item.partida=partida;catalogMigrationChanged=true;}});
+if(catalogMigrationChanged)save("catalog",catalog);
 let budgets=load("budgets",[]);
 let executions=load("executions",[]);
 let movements=load("movements",[]);

@@ -51,6 +51,17 @@ jobs:
       - name: Sincronizar aplicación
         run: npx cap sync android
 
+      - name: Generar icono de la aplicación
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          declare -A sizes=( [mdpi]=48 [hdpi]=72 [xhdpi]=96 [xxhdpi]=144 [xxxhdpi]=192 )
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            mkdir -p android/app/src/main/res/mipmap-${density}
+            rsvg-convert -w ${sizes[$density]} -h ${sizes[$density]} icon.svg > android/app/src/main/res/mipmap-${density}/ic_launcher.png
+            cp android/app/src/main/res/mipmap-${density}/ic_launcher.png android/app/src/main/res/mipmap-${density}/ic_launcher_round.png
+          done
+
       - name: Compilar APK de instalación
         working-directory: android
         run: ./gradlew assembleDebug
